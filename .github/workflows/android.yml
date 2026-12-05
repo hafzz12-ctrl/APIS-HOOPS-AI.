@@ -54,4 +54,9 @@ jobs:
           EOF
           cd extracted/APIS_HOOPS_AI_Android
           gradle -I /tmp/jvm-fix.gradle assembleDebug
-          
+               
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: APIS-HOOPS-AI-APK
+          path: extracted/APIS_HOOPS_AI_Android/app/build/outputs/apk/debug/*.apk
