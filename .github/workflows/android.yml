@@ -39,14 +39,19 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      
       - name: Build APK
         run: |
+          cat > /tmp/jvm-fix.gradle <<'EOF'
+          gradle.projectsEvaluated {
+            allprojects {
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                sourceCompatibility = '17'
+                targetCompatibility = '17'
+              }
+            }
+          }
+          EOF
           cd extracted/APIS_HOOPS_AI_Android
-          gradle assembleDebug
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: APIS-HOOPS-AI-APK
-          path: extracted/APIS_HOOPS_AI_Android/app/build/outputs/apk/debug/app-debug.apk
+          gradle -I /tmp/jvm-fix.gradle assembleDebug
           
